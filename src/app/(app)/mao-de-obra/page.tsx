@@ -45,7 +45,7 @@ export default async function Workforce({ searchParams }: { searchParams: Promis
     <>
       <PageHead crumbs={[t("nav_workforce")]} title={t("wf_title")} sub={t("wf_sub")}
         actions={<Link href="/mao-de-obra/novo" className="btn btn-red mr-4"><Plus size={16} />{t("new_worker")}</Link>} />
-      <div className="grid grid-cols-3 2xl:grid-cols-6 gap-3">
+      <div className="grid grid-cols-3 min-[1700px]:grid-cols-6 gap-3">
         <Kpi compact icon={<Users size={38} />} value={num(workers.length)} label={t("wf_total")} delta="+2%" spark={[10, 11, 12, 12, 13, 14, 15, 16, 17, workers.length]} tone="white" />
         <Kpi compact icon={<HardHat size={38} />} value={num(workers.filter((w) => w.active).length)} label={t("wf_field")} delta="+1%" spark={[9, 10, 11, 11, 12, 13, 14, 15, 16, 17]} tone="white" />
         <Kpi compact icon={<ShieldCheck size={38} />} value={num(rows.filter((r) => r.state === "regular").length)} label={t("wf_doc_ok")} delta="+1%" spark={[6, 7, 7, 8, 8, 9, 9, 10, 10, 11]} tone="white" />
