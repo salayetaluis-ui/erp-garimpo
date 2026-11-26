@@ -6,7 +6,7 @@ import { SignJWT, jwtVerify } from "jose";
 export type Role = "owner" | "manager" | "foreman" | "warehouse";
 export type Session = { id: number; name: string; email: string; role: Role };
 
-const secret = () => new TextEncoder().encode(process.env.SESSION_SECRET || "erp-garimpo-dev-secret-change-me");
+const secret = () => new TextEncoder().encode(process.env.SESSION_SECRET || process.env.DATABASE_URL || process.env.POSTGRES_URL || "erp-garimpo-dev-secret-change-me");
 export const COOKIE = "erp_session";
 
 export async function createSession(s: Session) {

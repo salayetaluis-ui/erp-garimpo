@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { jwtVerify } from "jose";
 
-const secret = () => new TextEncoder().encode(process.env.SESSION_SECRET || "erp-garimpo-dev-secret-change-me");
+const secret = () => new TextEncoder().encode(process.env.SESSION_SECRET || process.env.DATABASE_URL || process.env.POSTGRES_URL || "erp-garimpo-dev-secret-change-me");
 
 export async function middleware(req: NextRequest) {
   const token = req.cookies.get("erp_session")?.value;

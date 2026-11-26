@@ -9,7 +9,7 @@ type DbState = { exec: Exec; ready: Promise<void> };
 const g = globalThis as unknown as { __erpDb?: DbState };
 
 async function makeExec(): Promise<Exec> {
-  const url = process.env.DATABASE_URL;
+  const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
   if (url) {
     // PostgreSQL (Supabase). prepare:false é necessário no pooler do Supabase.
     const postgres = (await import("postgres")).default;
