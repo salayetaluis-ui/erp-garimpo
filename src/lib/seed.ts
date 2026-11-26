@@ -97,7 +97,9 @@ export async function seed(x: Exec) {
   let pn = 4400;
   for (const [mAgo, cnt] of [[4, 42], [3, 38], [2, 51], [1, 47]] as const) {
     for (let k = 0; k < cnt; k++) {
-      const off = -mAgo * 30 + (k % 28);
+      const now = new Date();
+      const dt = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - mAgo, 1 + (k % 27), 12));
+      const off = Math.round((dt.getTime() - now.getTime()) / 86400000);
       await x("insert into ptw(code,activity,area_id,status,valid_until,requested_by,approved_by,created_at) values($1,$2,$3,'closed',$4,'José Ribamar','Nathan',$5)", [`PTW-${pn++}`, acts[k % 5], (k % 4) + 1, day(off + 3), day(off)]);
     }
   }

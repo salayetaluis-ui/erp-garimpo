@@ -54,7 +54,7 @@ export default async function Workforce({ searchParams }: { searchParams: Promis
         <Kpi compact icon={<Ban size={38} className="text-red" />} value={num(blocked.length)} label={t("wf_blocked")} delta="+6%" spark={[1, 1, 2, 2, 2, 3, 2, 3, 3, blocked.length]} />
       </div>
 
-      <div className="grid grid-cols-[minmax(0,1fr)_390px] gap-4 mt-4">
+      <div className="grid grid-cols-[minmax(0,1fr)_400px] gap-4 mt-4">
         <Panel title={t("collaborators")} icon={<Users size={20} />} right={
           <form className="ml-auto flex gap-2" action="/mao-de-obra">
             <div className="relative"><Search size={15} className="absolute left-3 top-2.5 text-zinc-400" /><input name="q" defaultValue={term} placeholder={t("search_worker")} className="inp !py-1.5 pl-9 w-52 text-sm" /></div>
@@ -65,7 +65,7 @@ export default async function Workforce({ searchParams }: { searchParams: Promis
           </form>}>
           <div className="max-h-[392px] overflow-auto scroll-y">
             <table className="tbl">
-              <thead className="sticky top-0 bg-[#121215] z-10"><tr><th>{t("full_name")}</th><th>{t("id_no")}</th><th>{t("nationality")}</th><th>{t("job")}</th><th>{t("area")}</th><th className="hidden 2xl:table-cell">{t("admission")}</th><th>{t("doc_status")}</th><th>{t("next_expiry")}</th><th></th></tr></thead>
+              <thead className="sticky top-0 bg-[#121215] z-10"><tr><th>{t("full_name")}</th><th>{t("id_no")}</th><th>{t("nationality")}</th><th>{t("job")}</th><th>{t("area")}</th><th className="hidden min-[1800px]:table-cell">{t("admission")}</th><th>{t("doc_status")}</th><th>{t("next_expiry")}</th><th></th></tr></thead>
               <tbody>
                 {filtered.map((w) => (
                   <tr key={w.id}>
@@ -74,7 +74,7 @@ export default async function Workforce({ searchParams }: { searchParams: Promis
                     <td><span className="flex items-center gap-2 whitespace-nowrap"><Flag c={w.nationality} />{w.nationality === "GY" ? t("guyana") : t("brazil")}</span></td>
                     <td className="max-w-[170px] leading-tight">{w.job}</td>
                     <td className="whitespace-nowrap">{w.area}</td>
-                    <td className="whitespace-nowrap hidden 2xl:table-cell">{c.date(w.admission)}</td>
+                    <td className="whitespace-nowrap hidden min-[1800px]:table-cell">{c.date(w.admission)}</td>
                     <td>{badge(w.state, w.critical?.expires_on)}</td>
                     <td className="whitespace-nowrap">{w.critical ? c.date(w.critical.expires_on) : "—"}</td>
                     <td><Link href={`/mao-de-obra/${w.id}`} className="text-zinc-400 hover:text-white"><Ellipsis size={18} /></Link></td>
@@ -93,9 +93,9 @@ export default async function Workforce({ searchParams }: { searchParams: Promis
                 return (
                   <li key={d.id} className="flex items-center gap-3">
                     <span className={`w-2.5 h-2.5 rounded-full ${dd < 0 ? "bg-red" : dd <= 15 ? "bg-orange" : "bg-warn"}`} />
-                    <span className="w-28 truncate">{d.worker}</span>
+                    <span className="w-[118px] truncate">{d.worker}</span>
                     <span className="flex-1 min-w-0 text-zinc-300 truncate text-[12.5px]">{dl(d.type)}</span>
-                    <span className="w-20 text-right">{c.date(d.expires_on)}</span>
+                    <span className="w-[74px] text-right text-[12.5px]">{c.date(d.expires_on)}</span>
                     <span className={`badge w-[70px] justify-center ${dd < 0 ? "b-bad" : dd <= 15 ? "b-orange" : "b-warn"}`}>{dd < 0 ? t("expired") : `${dd} ${t("days")}`}</span>
                   </li>
                 );
@@ -113,7 +113,7 @@ export default async function Workforce({ searchParams }: { searchParams: Promis
         </div>
       </div>
 
-      <div className="grid grid-cols-2 2xl:grid-cols-[1fr_1fr_1fr_1.45fr] gap-4 mt-4 [&>*]:min-w-0">
+      <div className="grid grid-cols-2 min-[1800px]:grid-cols-[1fr_1fr_1fr_1.45fr] gap-4 mt-4 [&>*]:min-w-0">
         <Panel title={t("by_front")} icon={<ChartColumn size={20} />}>
           <div className="flex items-center gap-5 px-5 pb-4"><Donut size={104} stroke={14} center={num(workers.length)} sub={t("total")} parts={areas.map(([, v], i) => ({ v, c: areaColors[i] }))} />
             <Legend items={areas.map(([a, v], i) => ({ c: areaColors[i], label: a, v: `${Math.round((v / workers.length) * 100)}%` }))} /></div>
@@ -123,7 +123,7 @@ export default async function Workforce({ searchParams }: { searchParams: Promis
             <Legend items={[{ c: "#16a34a", label: t("regular"), v: String(cnt("regular")) }, { c: "#f5b301", label: t("expiring_soon"), v: String(cnt("expiring")) }, { c: "#e11d2e", label: t("expired"), v: String(cnt("expired")) }]} /></div>
         </Panel>
         <Panel title={t("ptw_chart")} icon={<TrendingUp size={20} />} more={t("details")} href="/ptw">
-          <div className="px-4 pb-2"><Bars data={months.map((m) => m.n)} labels={months.map((m) => monthName(m.m))} /></div>
+          <div className="px-4 pb-2 max-w-[380px] mx-auto"><Bars data={months.map((m) => m.n)} labels={months.map((m) => monthName(m.m))} /></div>
         </Panel>
         <Panel title="PTW" icon={<ShieldAlert size={20} />} more={t("see_all")} href="/ptw">
           <div className="overflow-x-auto"><table className="tbl text-[13px] [&_td]:whitespace-nowrap"><thead><tr><th>{t("ptw_no")}</th><th>{t("activity")}</th><th>{t("status")}</th><th>{t("validity")}</th></tr></thead>
