@@ -44,13 +44,13 @@ export function Sidebar({ lang, pending }: { lang: Lang; pending: number }) {
   const t = dict[lang];
   return (
     <aside className="w-[244px] shrink-0 bg-[#060608] border-r border-line flex flex-col h-screen sticky top-0">
-      <div className="px-7 pt-7 pb-6"><Link href="/"><Logo /></Link></div>
+      <div className="px-7 pt-7 pb-6 [@media(max-height:760px)]:pt-4 [@media(max-height:760px)]:pb-3"><Link href="/"><Logo /></Link></div>
       <nav className="flex-1 px-3 space-y-0.5 scroll-y">
         {NAV.map(([href, key, Icon]) => {
           const on = href === "/" ? path === "/" : path.startsWith(href);
           return (
             <Link key={href} href={href}
-              className={`flex items-center gap-3.5 px-4 py-2.5 rounded-lg text-[14px] transition ${on ? "bg-gradient-to-r from-[#e11d2e] to-[#a3101b] text-white font-semibold shadow-[0_8px_22px_-10px_rgba(225,29,46,.9)]" : "text-zinc-300 hover:bg-white/5 hover:text-white"}`}>
+              className={`flex items-center gap-3.5 px-4 py-2.5 [@media(max-height:760px)]:py-1.5 rounded-lg text-[14px] transition ${on ? "bg-gradient-to-r from-[#e11d2e] to-[#a3101b] text-white font-semibold shadow-[0_8px_22px_-10px_rgba(225,29,46,.9)]" : "text-zinc-300 hover:bg-white/5 hover:text-white"}`}>
               <Icon size={19} strokeWidth={1.8} />
               <span className="leading-tight">{t[key]}</span>
               {href === "/compras" && pending > 0 && <span className="ml-auto text-[11px] font-bold bg-white text-red px-1.5 rounded-full">{pending}</span>}
@@ -58,7 +58,7 @@ export function Sidebar({ lang, pending }: { lang: Lang; pending: number }) {
           );
         })}
       </nav>
-      <div className="relative h-[190px] mt-2 overflow-hidden">
+      <div className="relative h-[190px] mt-2 overflow-hidden shrink-0 [@media(max-height:860px)]:hidden">
         <img src="/img/side-excavator.jpg" alt="" className="absolute inset-0 w-full h-full object-cover opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-b from-[#060608] via-transparent to-[#060608]/90" />
         <div className="absolute left-6 bottom-5 text-[17px] leading-tight font-medium">{t.tagline1}<br />{t.tagline2}</div>
